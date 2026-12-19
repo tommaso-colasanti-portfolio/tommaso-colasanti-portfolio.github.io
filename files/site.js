@@ -32,8 +32,17 @@ window.addEventListener('load', () => {
 const portraitButton = document.querySelector('.portrait-toggle');
 if (portraitButton) {
   const portrait = portraitButton.querySelector('img');
-  const styles = ['def', 'maya', 'def', 'disegno'];
-  const labels = {def:'Tommaso Colasanti al lavoro', maya:'Tommaso Colasanti al lavoro, versione Maya', disegno:'Tommaso Colasanti al lavoro, versione disegno'};
+  const sources = {
+    def: {src:'files/tommaso-def-960.webp', srcset:'files/tommaso-def-480.webp 480w, files/tommaso-def-960.webp 960w'},
+    maya: {src:'files/tommaso-maya-960.webp', srcset:'files/tommaso-maya-480.webp 480w, files/tommaso-maya-960.webp 960w'},
+    disegno: {src:'files/tommaso-disegno-960.webp', srcset:'files/tommaso-disegno-480.webp 480w, files/tommaso-disegno-960.webp 960w'},
+    john: {src:'files/foto%20def%20john.jpeg', srcset:'files/foto%20def%20john.jpeg 864w'},
+    pixel: {src:'files/foto%20def%20pixel.jpeg', srcset:'files/foto%20def%20pixel.jpeg 864w'},
+    poligoni: {src:'files/foto%20def%20poligoni.jpeg', srcset:'files/foto%20def%20poligoni.jpeg 864w'},
+    einstein: {src:'files/foto%20def%20einstein.jpeg', srcset:'files/foto%20def%20einstein.jpeg 864w'}
+  };
+  const styles = ['def', 'maya', 'def', 'disegno', 'def', 'john', 'def', 'pixel', 'def', 'poligoni', 'def', 'einstein'];
+  const labels = {def:'Tommaso Colasanti al lavoro', maya:'Tommaso Colasanti al lavoro, versione Maya', disegno:'Tommaso Colasanti al lavoro, versione disegno', john:'Tommaso Colasanti al lavoro, versione John', pixel:'Tommaso Colasanti al lavoro, versione Pixel', poligoni:'Tommaso Colasanti al lavoro, versione Poligoni', einstein:'Tommaso Colasanti al lavoro, versione Einstein'};
   let step = 0;
   let changing = false;
   portraitButton.addEventListener('click', async () => {
@@ -41,8 +50,7 @@ if (portraitButton) {
     changing = true;
     const next = (step + 1) % styles.length;
     const style = styles[next];
-    const src = 'files/tommaso-' + style + '-960.webp';
-    const srcset = 'files/tommaso-' + style + '-480.webp 480w, ' + src + ' 960w';
+    const {src,srcset} = sources[style];
     const preload = new Image();
     preload.sizes = portrait.sizes;
     preload.srcset = srcset;
